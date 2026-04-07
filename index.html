@@ -1,0 +1,537 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{padding:1.5rem 0;font-family:var(--font-sans)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem}
+.tab{padding:6px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:12px;font-weight:500;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.tab.on{border-color:var(--color-border-primary);color:var(--color-text-primary);background:var(--color-background-primary)}
+.tab:hover:not(.on){background:var(--color-background-secondary)}
+.pnl{display:none}.pnl.on{display:block}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:10px;margin-top:1.5rem}
+.lbl:first-child{margin-top:0}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:12px}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.dt{background:#E1F5EE;color:#085041}.dp{background:#EEEDFE;color:#3C3489}.dc{background:#FAECE7;color:#712B13}.db{background:#E6F1FB;color:#0C447C}.da{background:#FAEEDA;color:#633806}
+.ct{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.cs{font-size:13px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:8px}
+.bdg{display:inline-block;font-size:11px;font-weight:500;padding:3px 8px;border-radius:var(--border-radius-md);margin:2px 4px 2px 0}
+.bg{background:#EAF3DE;color:#27500A}.ba{background:#FAEEDA;color:#633806}.bb{background:#E6F1FB;color:#0C447C}.bp{background:#EEEDFE;color:#3C3489}.bc{background:#FAECE7;color:#712B13}.bt{background:#E1F5EE;color:#085041}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-size:11px;padding:3px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.sl{counter-reset:s;margin-bottom:1rem}
+.si{counter-increment:s;display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.si::before{content:counter(s);min-width:20px;height:20px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-secondary);flex-shrink:0;margin-top:2px}
+.st{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.st strong{font-weight:500;color:var(--color-text-primary)}
+.hr{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.25rem 0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-bottom:1rem}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.85rem 1rem}
+.ml{font-size:12px;color:var(--color-text-secondary);margin-bottom:3px}
+.mv{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.ms{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.btn{display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;font-size:12px;font-weight:500;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer}
+.btn:hover{background:var(--color-background-secondary)}
+.alrt{background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:var(--border-radius-md);padding:10px 14px;font-size:13px;color:#085041;margin-bottom:1rem}
+.alrta{background:#FAEEDA;border:0.5px solid #FAC775;border-radius:var(--border-radius-md);padding:10px 14px;font-size:13px;color:#633806;margin-bottom:1rem}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.trow:last-child{border-bottom:none}
+.tl{font-size:13px;color:var(--color-text-secondary)}
+.tr{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.tmpl{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;font-size:12px;color:var(--color-text-secondary);line-height:1.7;font-family:var(--font-mono);margin-bottom:10px;white-space:pre-wrap}
+.tmpl strong{font-weight:500;color:var(--color-text-primary)}
+.acc{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);margin-bottom:8px;overflow:hidden}
+.acc-h{padding:10px 14px;font-size:13px;font-weight:500;color:var(--color-text-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--color-background-primary)}
+.acc-h:hover{background:var(--color-background-secondary)}
+.acc-b{display:none;padding:10px 14px;font-size:13px;color:var(--color-text-secondary);line-height:1.65;border-top:0.5px solid var(--color-border-tertiary)}
+.acc-b.open{display:block}
+.arr{font-size:11px;color:var(--color-text-tertiary)}
+</style>
+
+<div class="w">
+<div class="tabs" id="tabs">
+  <button class="tab on" onclick="sw('a')">Path 1: Services</button>
+  <button class="tab" onclick="sw('b')">Path 2: Content</button>
+  <button class="tab" onclick="sw('c')">Path 3: Products</button>
+  <button class="tab" onclick="sw('d')">Path 4: Automation</button>
+  <button class="tab" onclick="sw('e')">Pricing & Packaging</button>
+  <button class="tab" onclick="sw('f')">Client Acquisition</button>
+  <button class="tab" onclick="sw('g')">90-Day Roadmap</button>
+  <button class="tab" onclick="sw('h')">Scripts & Templates</button>
+</div>
+
+<div class="pnl on" id="pnl-a">
+  <div class="alrt">Fastest path to cash. You can have a paying client within 72 hours. No product. No audience. Just skill + outreach.</div>
+  <div class="lbl">The 6 highest-paying AI service offers</div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dt">1</div><div class="ct">AI content writing & SEO</div></div>
+    <div class="cs">Businesses pay $50–$500 per article. Use Claude to research + draft, you edit and add insight. Deliver 4–8x faster than human writers at higher margins.</div>
+    <div><span class="bdg bg">$50–$500/piece</span><span class="bdg ba">Easiest to start</span><span class="bdg bb">Infinite clients</span></div>
+    <div class="chips"><span class="chip">Claude Pro</span><span class="chip">Surfer SEO</span><span class="chip">Notion</span><span class="chip">Grammarly</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dt">2</div><div class="ct">AI video production</div></div>
+    <div class="cs">Script writing, voiceover, faceless video creation for YouTube channels, ads, and social. Clients pay per video or monthly retainer.</div>
+    <div><span class="bdg bg">$200–$1,500/video</span><span class="bdg bp">High demand</span></div>
+    <div class="chips"><span class="chip">HeyGen</span><span class="chip">ElevenLabs</span><span class="chip">Runway ML</span><span class="chip">CapCut</span><span class="chip">Pictory</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dt">3</div><div class="ct">AI chatbot & automation setup</div></div>
+    <div class="cs">Build no-code AI chatbots for local businesses. Takes 2–4 hours. Charge $500–$3k setup + $200–$500/mo maintenance. Best ROI per hour of any AI service.</div>
+    <div><span class="bdg bg">$500–$3k setup</span><span class="bdg bp">+ monthly retainer</span><span class="bdg bc">Best margins</span></div>
+    <div class="chips"><span class="chip">Voiceflow</span><span class="chip">Botpress</span><span class="chip">ManyChat</span><span class="chip">Tidio</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dt">4</div><div class="ct">AI ad copy & social media</div></div>
+    <div class="cs">Write Facebook/Google/TikTok ads, social captions, and email campaigns for e-commerce brands and agencies. Package as monthly retainer.</div>
+    <div><span class="bdg bg">$500–$3k/mo</span><span class="bdg bb">Easy to sell</span></div>
+    <div class="chips"><span class="chip">Claude</span><span class="chip">AdCreative.ai</span><span class="chip">Copy.ai</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dt">5</div><div class="ct">AI resume & LinkedIn makeover</div></div>
+    <div class="cs">Career professionals pay $100–$500 to have their resume and LinkedIn rewritten. Takes 30–45 minutes with AI. High volume, consistent demand.</div>
+    <div><span class="bdg bg">$100–$500/client</span><span class="bdg ba">30-min delivery</span></div>
+    <div class="chips"><span class="chip">Claude</span><span class="chip">Teal HQ</span><span class="chip">Canva</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dt">6</div><div class="ct">AI prompt engineering & consulting</div></div>
+    <div class="cs">Companies are paying $150–$300/hr for AI consulting — helping their teams use AI tools properly, build custom prompts, and build AI workflows.</div>
+    <div><span class="bdg bg">$150–$300/hr</span><span class="bdg bc">Premium positioning</span></div>
+    <div class="chips"><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Notion</span><span class="chip">Loom</span></div>
+  </div>
+
+  <div class="hr"></div>
+  <div class="lbl">Delivery system — how to actually do the work fast</div>
+  <div class="sl">
+    <div class="si"><div class="st"><strong>Build a master prompt library.</strong> For each service, create 5–10 tested prompts in Notion. This is your "staff." Every job runs through them first.</div></div>
+    <div class="si"><div class="st"><strong>Use a 3-pass system.</strong> Pass 1: AI generates raw draft. Pass 2: You edit for accuracy and voice. Pass 3: Final quality check + delivery. Never send AI output unedited.</div></div>
+    <div class="si"><div class="st"><strong>Create a client onboarding doc.</strong> Ask every client: tone, audience, examples they like, topics to avoid. Feed this to Claude every time.</div></div>
+    <div class="si"><div class="st"><strong>Template your deliverables.</strong> Build Notion or Google Docs templates for each service type. Delivery should take under 30 min once you're practiced.</div></div>
+    <div class="si"><div class="st"><strong>Record a Loom walkthrough.</strong> Instead of a call, send a 3-minute Loom video with every delivery. Clients love it. Reduces revision requests by 70%.</div></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">
+    <button class="btn" onclick="sendPrompt('Write me a complete master prompt library for an AI content writing service targeting e-commerce brands')">Build my prompt library ↗</button>
+    <button class="btn" onclick="sendPrompt('Write a client onboarding questionnaire for an AI copywriting service')">Client onboarding form ↗</button>
+  </div>
+</div>
+
+<div class="pnl" id="pnl-b">
+  <div class="alrta">Content takes 2–3 months to gain traction. Build it alongside services, not instead of. It becomes passive income once it has momentum.</div>
+  <div class="lbl">The 5 AI content business models</div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dp">1</div><div class="ct">Faceless YouTube channel</div></div>
+    <div class="cs">Pick a niche. Use Claude for scripts, ElevenLabs for voiceover, Midjourney/stock for visuals, CapCut for editing. Post 3x/week. Monetize via AdSense + affiliate links + sponsorships at 1k subscribers.</div>
+    <div><span class="bdg bg">$500–$20k/mo</span><span class="bdg ba">3–6 months to monetize</span></div>
+    <div class="chips"><span class="chip">Claude</span><span class="chip">ElevenLabs</span><span class="chip">Midjourney</span><span class="chip">CapCut</span><span class="chip">Pictory</span><span class="chip">TubeBuddy</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dp">2</div><div class="ct">AI-powered newsletter</div></div>
+    <div class="cs">Curate a niche topic weekly. Claude drafts, you refine. Monetize via: sponsors ($500–$5k per mention), paid tier ($9–$29/mo), affiliate links. 10k subscribers = serious income.</div>
+    <div><span class="bdg bg">$1k–$30k/mo</span><span class="bdg bb">Compounding asset</span></div>
+    <div class="chips"><span class="chip">Beehiiv</span><span class="chip">Substack</span><span class="chip">Claude</span><span class="chip">Perplexity</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dp">3</div><div class="ct">AI digital products on Etsy/Gumroad</div></div>
+    <div class="cs">Sell ebooks, prompt packs, Notion templates, canva templates, swipe files. AI writes the content, you package it. One product can sell forever with zero ongoing work.</div>
+    <div><span class="bdg bg">$17–$297/product</span><span class="bdg bp">Fully passive</span></div>
+    <div class="chips"><span class="chip">Claude</span><span class="chip">Canva</span><span class="chip">Gumroad</span><span class="chip">Etsy</span><span class="chip">Lemon Squeezy</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dp">4</div><div class="ct">AI Twitter/X & LinkedIn growth</div></div>
+    <div class="cs">Build an audience in a monetizable niche (AI tools, business, finance, fitness). Use Claude for daily posts. Monetize via: paid community, digital products, affiliate, consulting.</div>
+    <div><span class="bdg bg">$2k–$15k/mo at scale</span><span class="bdg bc">Brand as a moat</span></div>
+    <div class="chips"><span class="chip">Claude</span><span class="chip">Typefully</span><span class="chip">Hypefury</span><span class="chip">Taplio</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dp">5</div><div class="ct">AI-powered online course</div></div>
+    <div class="cs">Use Claude to structure curriculum, write lessons, and create workbooks. Sell on Teachable, Kajabi, or Gumroad. A $197 course with 100 students = $20k. Once built, fully passive.</div>
+    <div><span class="bdg bg">$97–$997/course</span><span class="bdg ba">High-ticket option</span></div>
+    <div class="chips"><span class="chip">Claude</span><span class="chip">Teachable</span><span class="chip">Kajabi</span><span class="chip">Loom</span><span class="chip">Canva</span></div>
+  </div>
+
+  <div class="hr"></div>
+  <div class="lbl">Best niches for AI content (sorted by monetization speed)</div>
+  <div class="g2">
+    <div class="met"><div class="ml">Niche #1</div><div class="mv" style="font-size:14px">AI tools & productivity</div><div class="ms">Sponsors everywhere</div></div>
+    <div class="met"><div class="ml">Niche #2</div><div class="mv" style="font-size:14px">Personal finance</div><div class="ms">Affiliate goldmine</div></div>
+    <div class="met"><div class="ml">Niche #3</div><div class="mv" style="font-size:14px">Health & longevity</div><div class="ms">Huge audience</div></div>
+    <div class="met"><div class="ml">Niche #4</div><div class="mv" style="font-size:14px">Business & SaaS</div><div class="ms">B2B sponsorships</div></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">
+    <button class="btn" onclick="sendPrompt('Create a complete 90-day content plan for a faceless YouTube channel about AI tools — including video titles, scripts structure, and monetization strategy')">Build 90-day YouTube plan ↗</button>
+    <button class="btn" onclick="sendPrompt('Write the first edition of a weekly AI tools newsletter including 5 tools, 3 tips, and a sponsor slot')">Write newsletter edition 1 ↗</button>
+  </div>
+</div>
+
+<div class="pnl" id="pnl-c">
+  <div class="alrt">Products take longer to build but have no income ceiling. Your goal: build once, sell forever. Start simple — one tool, one problem, one audience.</div>
+  <div class="lbl">The 4 AI product models (ranked by difficulty)</div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dc">1</div><div class="ct">Digital downloads — easiest</div></div>
+    <div class="cs">Prompt packs, template bundles, swipe files, ebooks. Build in one day with Claude. List on Etsy, Gumroad, or your own site. Zero overhead, 100% margin.</div>
+    <div><span class="bdg bg">$7–$97/item</span><span class="bdg ba">Build in 1 day</span><span class="bdg bg">100% margin</span></div>
+    <div class="chips"><span class="chip">Claude</span><span class="chip">Canva</span><span class="chip">Gumroad</span><span class="chip">Etsy</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dc">2</div><div class="ct">Print-on-demand store</div></div>
+    <div class="cs">Use Midjourney to generate designs. Upload to Printful/Printify. Sell via Etsy or your own Shopify store. Zero inventory. AI does the creative work.</div>
+    <div><span class="bdg bg">$5–$30 profit/sale</span><span class="bdg bb">Zero inventory</span></div>
+    <div class="chips"><span class="chip">Midjourney</span><span class="chip">Printful</span><span class="chip">Etsy</span><span class="chip">Shopify</span><span class="chip">Redbubble</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dc">3</div><div class="ct">AI-powered micro-SaaS</div></div>
+    <div class="cs">Build a single-purpose AI tool using Claude API or GPT API. Examples: cold email writer, resume builder, SEO audit tool, ad copy generator. No-code builders make this accessible to non-developers.</div>
+    <div><span class="bdg bg">$19–$99/mo per user</span><span class="bdg bc">Highest ceiling</span><span class="bdg ba">6–12 weeks to build</span></div>
+    <div class="chips"><span class="chip">Claude API</span><span class="chip">Bubble</span><span class="chip">Lovable</span><span class="chip">Stripe</span><span class="chip">Webflow</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dc">4</div><div class="ct">Custom AI agent subscriptions</div></div>
+    <div class="cs">Build a specialized AI assistant for a specific profession — lawyers, real estate agents, HR managers, coaches. Charge $29–$199/mo. 100 subscribers = $3k–$20k MRR.</div>
+    <div><span class="bdg bg">$29–$199/mo</span><span class="bdg bp">Recurring MRR</span></div>
+    <div class="chips"><span class="chip">Claude API</span><span class="chip">OpenAI</span><span class="chip">Whop</span><span class="chip">Payhip</span><span class="chip">Memberstack</span></div>
+  </div>
+
+  <div class="hr"></div>
+  <div class="lbl">Micro-SaaS ideas you can build this week</div>
+  <div class="sl">
+    <div class="si"><div class="st"><strong>Cold email personalizer</strong> — User pastes a LinkedIn URL, AI writes 3 personalized openers. Charge $29/mo for 100 emails/day.</div></div>
+    <div class="si"><div class="st"><strong>Local SEO content generator</strong> — Dentists/plumbers/realtors input their service + city, get 10 SEO blog posts/mo. $49/mo.</div></div>
+    <div class="si"><div class="st"><strong>Airbnb listing optimizer</strong> — Host pastes their listing, AI rewrites it for higher bookings + better SEO. $19 one-time.</div></div>
+    <div class="si"><div class="st"><strong>Job description writer</strong> — HR teams input a role, AI writes a compelling JD + screening questions. $49/mo per seat.</div></div>
+    <div class="si"><div class="st"><strong>AI review responder</strong> — Business pastes Google reviews, AI writes professional responses. $29/mo for up to 50 reviews.</div></div>
+  </div>
+  <button class="btn" onclick="sendPrompt('Give me a step-by-step technical plan to build an AI cold email personalizer micro-SaaS using the Claude API and Bubble — including the exact prompts, UI wireframe, and pricing page copy')">Build micro-SaaS plan ↗</button>
+</div>
+
+<div class="pnl" id="pnl-d">
+  <div class="alrt">Automation is the highest-ticket AI service. Businesses pay $2k–$15k/mo for systems that save them 20+ hours/week. Learn Make.com + Claude API = a full agency.</div>
+  <div class="lbl">The 5 most profitable automation offers</div>
+
+  <div class="card">
+    <div class="ch"><div class="dot db">1</div><div class="ct">AI outbound lead gen system</div></div>
+    <div class="cs">Scrape leads from Apollo/LinkedIn → enrich with Clay → AI writes hyper-personalized emails → Instantly sends at scale → Auto-books meetings. Clients pay $3k–$10k/mo for this system.</div>
+    <div><span class="bdg bg">$3k–$10k/mo</span><span class="bdg bc">Highest demand right now</span></div>
+    <div class="chips"><span class="chip">Apollo.io</span><span class="chip">Clay</span><span class="chip">Instantly.ai</span><span class="chip">Claude API</span><span class="chip">Smartlead</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot db">2</div><div class="ct">Business workflow automation</div></div>
+    <div class="cs">Automate repetitive tasks: invoice processing, lead nurturing, CRM updates, report generation, customer onboarding. Charge $1k–$5k per workflow built + monthly retainer.</div>
+    <div><span class="bdg bg">$1k–$5k per build</span><span class="bdg bp">+ $500–$2k/mo retainer</span></div>
+    <div class="chips"><span class="chip">Make.com</span><span class="chip">n8n</span><span class="chip">Zapier</span><span class="chip">Claude API</span><span class="chip">Airtable</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot db">3</div><div class="ct">AI voice agent deployment</div></div>
+    <div class="cs">Deploy AI phone agents for inbound calls — answering FAQs, booking appointments, handling complaints. Dental clinics, insurance, real estate, restaurants. $500–$2k setup + $300–$1k/mo.</div>
+    <div><span class="bdg bg">$500–$2k setup</span><span class="bdg ba">Emerging — low competition</span></div>
+    <div class="chips"><span class="chip">Bland AI</span><span class="chip">Vapi</span><span class="chip">Retell AI</span><span class="chip">Twilio</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot db">4</div><div class="ct">AI content repurposing system</div></div>
+    <div class="cs">One piece of content → automatically repurposed into 10 formats: tweet thread, LinkedIn post, email, short-form video script, blog summary. Build this for creators and agencies.</div>
+    <div><span class="bdg bg">$500–$2k/mo retainer</span><span class="bdg bb">Easy to demonstrate ROI</span></div>
+    <div class="chips"><span class="chip">Make.com</span><span class="chip">Claude API</span><span class="chip">Zapier</span><span class="chip">Notion</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot db">5</div><div class="ct">E-commerce AI systems</div></div>
+    <div class="cs">Automate: product description writing, review responses, abandoned cart emails, customer support, inventory alerts. Shopify brands pay well for systems that scale their ops.</div>
+    <div><span class="bdg bg">$1k–$4k/mo</span><span class="bdg bp">Shopify is a goldmine</span></div>
+    <div class="chips"><span class="chip">Shopify</span><span class="chip">Klaviyo</span><span class="chip">Make.com</span><span class="chip">Claude API</span></div>
+  </div>
+
+  <div class="hr"></div>
+  <div class="lbl">How to learn automation in 7 days (free)</div>
+  <div class="sl">
+    <div class="si"><div class="st"><strong>Day 1–2:</strong> Make.com free account. Complete their intro tutorials. Build a basic Zap that emails you when a Google Sheet updates.</div></div>
+    <div class="si"><div class="st"><strong>Day 3–4:</strong> Connect Make.com to Claude API. Build a workflow: form submission → Claude writes response → sends email. This is the core of most automation products.</div></div>
+    <div class="si"><div class="st"><strong>Day 5–6:</strong> Build one complete demo project for a fake business. Record a Loom video of it working. This becomes your sales asset.</div></div>
+    <div class="si"><div class="st"><strong>Day 7:</strong> Cold outreach to 20 local businesses. Show them the demo. Offer to build something similar for them. First client closes this week.</div></div>
+  </div>
+  <button class="btn" onclick="sendPrompt('Write me a detailed technical guide for building an AI outbound lead gen system using Clay + Instantly + Claude API — including the exact automation flow, prompt templates, and how to pitch it to clients')">Build lead gen system guide ↗</button>
+</div>
+
+<div class="pnl" id="pnl-e">
+  <div class="lbl">Pricing strategy — the complete framework</div>
+  <div class="alrt">Most beginners underprice by 3–5x. The rule: charge what creates urgency but not panic. Then raise rates every 3 clients.</div>
+
+  <div class="card">
+    <div class="ch"><div class="dot da">1</div><div class="ct">The 3-tier packaging method</div></div>
+    <div class="cs">Never offer one price. Always offer 3 tiers. Anchor the middle. Most clients pick middle or top. Example for AI content writing:</div>
+    <div class="hr"></div>
+    <div class="trow"><div class="tl">Starter (4 articles/mo)</div><div class="tr">$400/mo</div></div>
+    <div class="trow"><div class="tl">Growth (10 articles/mo + SEO audit)</div><div class="tr">$900/mo</div></div>
+    <div class="trow"><div class="tl">Scale (20 articles + strategy call)</div><div class="tr">$1,600/mo</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot da">2</div><div class="ct">Value-based pricing formula</div></div>
+    <div class="cs">Don't price by time. Price by value delivered. Ask: "What is this worth to them?" A $900 blog post that ranks and brings 500 leads/mo is worth $9,000 to the client. Charge accordingly.</div>
+    <div class="sl" style="margin-top:10px">
+      <div class="si"><div class="st">Calculate client's potential revenue gain from your work</div></div>
+      <div class="si"><div class="st">Charge 10–20% of that value as your fee</div></div>
+      <div class="si"><div class="st">Always anchor with ROI: "This will generate $X for you"</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot da">3</div><div class="ct">The retainer ladder</div></div>
+    <div class="cs">Move every client from one-off to monthly retainer as fast as possible. Use this ladder:</div>
+    <div class="hr"></div>
+    <div class="trow"><div class="tl">First job (low risk for them)</div><div class="tr">One-off, lower price</div></div>
+    <div class="trow"><div class="tl">After delivery, upsell monthly</div><div class="tr">Retainer pitch</div></div>
+    <div class="trow"><div class="tl">Add value add-ons over time</div><div class="tr">Scope expansion</div></div>
+    <div class="trow"><div class="tl">Annual contract discount offer</div><div class="tr">10–15% off annual</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot da">4</div><div class="ct">When and how to raise rates</div></div>
+    <div class="cs">Raise rates after every 3 new clients. If your close rate is above 70%, you're undercharging. Give existing clients 30 days notice. Most will stay — losing 1 bad-fit client to gain better-paying ones is always worth it.</div>
+  </div>
+  <button class="btn" onclick="sendPrompt('Build me a complete pricing sheet for an AI automation agency offering chatbot setup, lead gen systems, and content automation — with 3 tiers for each service')">Build my pricing sheet ↗</button>
+</div>
+
+<div class="pnl" id="pnl-f">
+  <div class="lbl">Client acquisition — the complete system</div>
+  <div class="alrta">One channel mastered beats five channels tried. Pick ONE acquisition channel. Work it daily for 30 days before adding another.</div>
+
+  <div class="lbl" style="margin-top:.5rem">Channel 1 — cold outreach (fastest ROI)</div>
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">LinkedIn cold DM system <span class="arr">+</span></div>
+    <div class="acc-b">
+      <div class="sl">
+        <div class="si"><div class="st"><strong>Target:</strong> Founders, marketing managers, content leads at 10–200 person companies. Use LinkedIn Sales Navigator free trial.</div></div>
+        <div class="si"><div class="st"><strong>Message structure:</strong> 1 line compliment on their work → 1 line specific problem you noticed → 1 line how you fix it → soft CTA (not "can we hop on a call").</div></div>
+        <div class="si"><div class="st"><strong>Volume:</strong> 20 DMs per day. Expect 5–10% reply rate. Book 1–2 calls per week. Close 1 client per week.</div></div>
+        <div class="si"><div class="st"><strong>Follow-up:</strong> Follow up every 3 days, 3 times. Most clients close on the 2nd or 3rd touch, not the first.</div></div>
+      </div>
+      <button class="btn" onclick="sendPrompt('Write me 5 different LinkedIn cold DM templates for selling AI content writing services to e-commerce founders — each under 75 words, with a different angle')">Get LinkedIn DM templates ↗</button>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">Cold email system <span class="arr">+</span></div>
+    <div class="acc-b">
+      <div class="sl">
+        <div class="si"><div class="st"><strong>Find emails:</strong> Apollo.io (free tier), Hunter.io, or scrape LinkedIn + use Clay to enrich.</div></div>
+        <div class="si"><div class="st"><strong>Subject lines that work:</strong> "[Their company] content idea", "Quick question about [their product]", "Saw your post about [topic]"</div></div>
+        <div class="si"><div class="st"><strong>Body:</strong> 4 sentences max. Problem → solution → proof → CTA. Never attach anything in the first email.</div></div>
+        <div class="si"><div class="st"><strong>Send volume:</strong> 50–100 emails/day from a warmed domain. Use Instantly or Smartlead. Track open rates (target 40%+) and reply rates (target 3%+).</div></div>
+      </div>
+      <button class="btn" onclick="sendPrompt('Write me a 5-email cold email sequence for selling AI chatbot setup services to dental clinics — subject lines included')">Get cold email sequence ↗</button>
+    </div>
+  </div>
+
+  <div class="lbl">Channel 2 — freelance platforms</div>
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">Upwork & Fiverr strategy <span class="arr">+</span></div>
+    <div class="acc-b">
+      <div class="sl">
+        <div class="si"><div class="st"><strong>Profile:</strong> Niche headline, not "AI writer." Use: "I help Shopify brands rank on Google with AI-powered SEO content." Results-focused bio.</div></div>
+        <div class="si"><div class="st"><strong>First 10 proposals:</strong> Lower your rate to get reviews. $50 article → get 5-star review → raise to $200. Speed beats price every time.</div></div>
+        <div class="si"><div class="st"><strong>Proposal formula:</strong> Address their specific project (2 lines) → your relevant experience (1 line) → a sample or insight specific to their business → CTA.</div></div>
+        <div class="si"><div class="st"><strong>Rising fast hack:</strong> Apply within 1 hour of a job being posted. You appear at the top. Most freelancers apply days later.</div></div>
+      </div>
+      <button class="btn" onclick="sendPrompt('Write me an optimized Upwork profile bio and a proposal template for AI content writing services targeting SaaS companies')">Get Upwork profile + proposal ↗</button>
+    </div>
+  </div>
+
+  <div class="lbl">Channel 3 — inbound (long game)</div>
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">Content-led inbound system <span class="arr">+</span></div>
+    <div class="acc-b">
+      <div class="sl">
+        <div class="si"><div class="st"><strong>Post daily on LinkedIn</strong> about AI tips, client wins, behind-the-scenes. This builds trust and makes cold outreach warm.</div></div>
+        <div class="si"><div class="st"><strong>Write one long SEO article per week</strong> on your personal site. Target: "[your service] for [niche]" keywords. They compound over 6–12 months.</div></div>
+        <div class="si"><div class="st"><strong>Share case studies.</strong> "I helped [anonymous client] go from X to Y using AI in Z days." These are your best sales assets.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lbl">The follow-up system (where most money is lost)</div>
+  <div class="sl">
+    <div class="si"><div class="st"><strong>Day 1:</strong> Send initial message or proposal</div></div>
+    <div class="si"><div class="st"><strong>Day 4:</strong> Follow up with a value add — a tip, a sample, a relevant insight</div></div>
+    <div class="si"><div class="st"><strong>Day 8:</strong> Final follow up — "Happy to close this out if not a fit, just let me know"</div></div>
+    <div class="si"><div class="st"><strong>Day 30:</strong> Soft re-engage — "Saw this and thought of you" with a relevant article or insight</div></div>
+  </div>
+</div>
+
+<div class="pnl" id="pnl-g">
+  <div class="lbl">90-day roadmap to $5,000/month</div>
+  <div class="alrt">This is the exact sequence. Follow it in order. Don't skip phases. Most people fail by jumping to phase 3 before completing phase 1.</div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dt">Phase 1</div><div class="ct">Days 1–14: First dollar</div></div>
+    <div class="cs">Objective: Land your first paying client. Revenue target: $100–$500.</div>
+    <div class="sl" style="margin-top:10px">
+      <div class="si"><div class="st"><strong>Day 1:</strong> Choose your service. Set up Claude Pro + Upwork/Fiverr profile. Create 3 portfolio samples.</div></div>
+      <div class="si"><div class="st"><strong>Days 2–7:</strong> Send 10 outreach messages/day. Apply to 5 Upwork jobs/day. Offer a discounted first project for a testimonial.</div></div>
+      <div class="si"><div class="st"><strong>Days 8–14:</strong> Deliver first project with excellence. Ask for a review + referral. Use delivery as a case study.</div></div>
+    </div>
+    <div><span class="bdg bg">Target: $100–$500</span><span class="bdg bb">1–2 clients</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dt">Phase 2</div><div class="ct">Days 15–45: First $1,000/month</div></div>
+    <div class="cs">Objective: Systemize delivery. Build to 3–5 clients. Raise rates.</div>
+    <div class="sl" style="margin-top:10px">
+      <div class="si"><div class="st"><strong>Weeks 3–4:</strong> Convert first client to a retainer. Raise rate on new clients by 25%. Keep sending 10 outreaches/day.</div></div>
+      <div class="si"><div class="st"><strong>Week 5–6:</strong> Build your delivery system. Create a prompt library. Template your workflow. Cut delivery time in half.</div></div>
+      <div class="si"><div class="st"><strong>Key milestone:</strong> Get your first $500/mo retainer. This is your proof of concept.</div></div>
+    </div>
+    <div><span class="bdg bg">Target: $1,000/mo</span><span class="bdg bb">3–5 clients</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dp">Phase 3</div><div class="ct">Days 46–75: Scale to $3,000/month</div></div>
+    <div class="cs">Objective: Expand offers. Start building a content/product revenue stream.</div>
+    <div class="sl" style="margin-top:10px">
+      <div class="si"><div class="st"><strong>Add a second service.</strong> If you started with content, add chatbot setup or automation. Cross-sell to existing clients first.</div></div>
+      <div class="si"><div class="st"><strong>Launch one digital product.</strong> Ebook, prompt pack, or template bundle. $27–$47 price point. List on Gumroad.</div></div>
+      <div class="si"><div class="st"><strong>Start posting on LinkedIn daily.</strong> AI tips, client wins, lessons learned. This builds inbound pipeline for free.</div></div>
+    </div>
+    <div><span class="bdg bg">Target: $3,000/mo</span><span class="bdg bp">5–8 clients + product</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="dot dc">Phase 4</div><div class="ct">Days 76–90: $5,000/month</div></div>
+    <div class="cs">Objective: Raise rates. Add recurring revenue. Begin automation or product path.</div>
+    <div class="sl" style="margin-top:10px">
+      <div class="si"><div class="st"><strong>Raise rates 30–50%</strong> on all new clients. Existing clients get 30-day notice. Most will stay.</div></div>
+      <div class="si"><div class="st"><strong>Build your first micro-SaaS or course.</strong> Use client insights to identify the right product. Start building in parallel with service work.</div></div>
+      <div class="si"><div class="st"><strong>Hire a VA</strong> ($5–$10/hr) for admin, outreach, and basic tasks. Free 10 hours/week of your time for higher-value work.</div></div>
+    </div>
+    <div><span class="bdg bg">Target: $5,000/mo</span><span class="bdg bc">All 4 paths active</span></div>
+  </div>
+
+  <div class="hr"></div>
+  <div class="g2">
+    <div class="met"><div class="ml">Day 30 goal</div><div class="mv">$500</div><div class="ms">First retainer locked</div></div>
+    <div class="met"><div class="ml">Day 60 goal</div><div class="mv">$2,000</div><div class="ms">System running</div></div>
+    <div class="met"><div class="ml">Day 90 goal</div><div class="mv">$5,000</div><div class="ms">All 4 paths active</div></div>
+    <div class="met"><div class="ml">Month 6 goal</div><div class="mv">$10,000+</div><div class="ms">Scale + delegate</div></div>
+  </div>
+</div>
+
+<div class="pnl" id="pnl-h">
+  <div class="lbl">Ready-to-use scripts and templates</div>
+
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">LinkedIn cold DM — AI content services <span class="arr">+</span></div>
+    <div class="acc-b">
+      <div class="tmpl">Hey [Name],
+
+Noticed [Company] is publishing content pretty regularly — the piece on [topic] was solid.
+
+One thing I noticed: most of it isn't optimized to rank. I help [industry] companies fix that using an AI-powered content system that cuts production time by 70% while hitting the right keywords.
+
+I put together a quick SEO audit for [Company] — want me to send it over? No strings attached.</div>
+      <button class="btn" onclick="sendPrompt('Write me 5 more LinkedIn DM variations for AI content writing services — different angles, different industries')">Get 5 more variations ↗</button>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">Cold email — AI chatbot setup for local business <span class="arr">+</span></div>
+    <div class="acc-b">
+      <div class="tmpl"><strong>Subject:</strong> Quick question about [Business Name]'s website chat
+
+Hi [Name],
+
+I was on your website and noticed you don't have a chatbot handling inquiries after hours — which means you're probably losing leads every night.
+
+I set up AI chatbots for [industry] businesses that automatically answer questions, collect leads, and book appointments 24/7. Takes about 3 days to set up. Clients typically see a 30–40% increase in lead capture.
+
+Would it make sense to show you how it'd work for [Business Name]? Takes 15 minutes.
+
+[Your name]</div>
+      <button class="btn" onclick="sendPrompt('Write a 5-email follow-up sequence for this cold email approach to local businesses')">Build follow-up sequence ↗</button>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">Sales call closing script <span class="arr">+</span></div>
+    <div class="acc-b">
+      <div class="tmpl">Opening: "Before I tell you anything about what I do, can you walk me through what's not working for you right now with [content/marketing/automation]?"
+
+Discovery: "How much time/money is that costing you per month? What would it mean for the business if you fixed it?"
+
+Pitch: "Here's exactly what I'd build for you... [specific deliverable]. You'd see [specific outcome] within [timeframe]."
+
+Objection — "it's too expensive": "I hear you. What if we started with just [smaller scope] at $[lower price] this month so you can see the results first?"
+
+Close: "Based on what you told me, I think we can hit [goal] within 30 days. I have [2 spots / 1 slot] available this month. Should we get started?"</div>
+      <button class="btn" onclick="sendPrompt('Help me prepare for common objections on a sales call for AI services — give me 10 objections and the ideal response to each')">Objection handling guide ↗</button>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">Retainer upsell script (after first project) <span class="arr">+</span></div>
+    <div class="acc-b">
+      <div class="tmpl">Message to send after delivering:
+
+"Really glad you're happy with how this turned out. Based on what we built together, I think there's a clear next step.
+
+For [X/mo], I can handle [ongoing deliverable] every month — so you never have to think about it. Most of my clients see compounding returns after month 2 and 3 as the content/system builds momentum.
+
+Want me to put together a quick proposal for what that would look like for you specifically?"</div>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="acc-h" onclick="tog(this)">Fiverr/Upwork gig description <span class="arr">+</span></div>
+    <div class="acc-b">
+      <div class="tmpl"><strong>Title:</strong> I will write SEO-optimized blog content for your business using AI
+
+I help [e-commerce / SaaS / local] businesses publish high-quality, SEO-optimized blog content that actually ranks — at a fraction of the cost of a traditional content agency.
+
+What you get:
+— Fully researched, SEO-structured article (1,000–2,000 words)
+— Keyword-optimized headlines and meta description
+— Internal linking suggestions
+— Delivered in 48 hours or less
+
+I use a combination of AI tools and human editorial review to deliver content that reads naturally, ranks on Google, and actually drives traffic.
+
+Order the Basic package to get started. Message me with your niche before ordering for a custom quote.</div>
+      <button class="btn" onclick="sendPrompt('Write me 3 different Fiverr gig titles and descriptions for AI services — one for content writing, one for chatbot setup, one for video scripts')">Get 3 gig descriptions ↗</button>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+  <button class="btn" onclick="sendPrompt('I want to start making money with AI today. Ask me 5 questions about my skills, time available, and goals — then build me a completely personalized action plan')">Get my personalized plan ↗</button>
+</div>
+
+</div>
+
+<script>
+function sw(n){
+  document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('pnl-'+n).classList.add('on');
+  event.target.classList.add('on');
+}
+function tog(h){
+  const b=h.nextElementSibling;
+  const a=h.querySelector('.arr');
+  b.classList.toggle('open');
+  a.textContent=b.classList.contains('open')?'−':'+';
+}
+</script>
